@@ -3,7 +3,7 @@
 # Build context MUST be the checked-out official PhotoCraft source.
 ARG RUST_VERSION=1.99
 ARG NGINX_VERSION=1.28-alpine
-FROM rust:${RUST_VERSION}-slim-bookworm AS builder
+FROM --platform=$BUILDPLATFORM rust:${RUST_VERSION}-slim-bookworm AS builder
 ARG TRUNK_VERSION=0.21.14
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/* && rustup target add wasm32-unknown-unknown
 RUN set -eu; \
